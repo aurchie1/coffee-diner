@@ -30,7 +30,7 @@
         if (!best || rank < best.rank) best = { rank, customer: c, run: () => this.advance(game, c, i) };
       });
       if (best) return best;
-      const free = game.tables.indexOf(null);
+      const free = game.tables.findIndex((t, i) => !t && i < tableLimit());
       if (free < 0) return null;
       const pick = game.wait
         .filter(c => c.p < this.threshold * (c.maxP || 60))
@@ -56,7 +56,7 @@
         c.food = foods[Math.floor(Math.random() * foods.length)];
       } else if (c.state === 'ordered') {
         c.state = 'cooking';
-        c.cook = Math.max(1.5, 5 - save.level * 0.65);
+        c.cook = cookTime();
       } else if (c.state === 'ready') {
         c.state = 'eating';
         c.eat = 4;
